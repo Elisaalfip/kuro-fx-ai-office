@@ -120,6 +120,62 @@ export default {
         return Response.json(data, { headers });
       }
 
+      // KURO FX AI CHAT
+if (path === "/chat" && request.method === "POST") {
+  if (!env.AI) {
+    return Response.json(
+      { error: "Workers AI belum terhubung" },
+      { status: 500, headers }
+    );
+  }
+
+  const body = await request.json();
+  const message = String(body.message || "").trim();
+  const employee = String(body.employee || "AI Manager");
+
+  if (!message) {
+    return Response.json(
+      { error: "Pesan tidak boleh kosong" },
+      { status: 400, headers }
+    );
+  }
+
+  if (message.length > 4000) {
+    return Response.json(
+      { error: "Pesan maksimal 4000 karakter" },
+      { status: 400, headers }
+    );
+  }
+
+  const response = await env.AI.run(
+    "@cf/google/gemma-4-26b-a4b-it",
+    {
+      messages: [
+        {
+          role: "system",
+          content: `Kamu adalah ${employee}, bagian dari KURO FX AI OFFICE.
+          Jawab dalam bahasa Indonesia.
+          Bersikap profesional, teliti, dan ringkas.
+          Jangan mengarang data pasar.
+          Jangan menerbitkan atau mengirim sinyal trading tanpa persetujuan CEO.`
+        },
+        {
+          role: "user",
+          content: message
+        }
+      ],
+      chat_template_kwargs: {
+        enable_thinking: false
+      }
+    }
+  );
+
+  return Response.json({
+    success: true,
+    employee,
+    reply: response.response
+  }, { headers });
+}
       return Response.json(
         { error: "Endpoint tidak ditemukan" },
         { status: 404, headers }
