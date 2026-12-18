@@ -1,2 +1,2 @@
-# kuro-fx-ai-office
-KURO FX AI Employee Management System
+# kuro-fx-office
+KURO FX Employee Management System
