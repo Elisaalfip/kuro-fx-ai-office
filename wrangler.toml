@@ -1,0 +1,3 @@
+name = "kurofx-api"
+main = "worker.js"
+compatibility_date = "2026-12-18"
