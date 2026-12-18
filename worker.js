@@ -173,7 +173,7 @@ if (path === "/chat" && request.method === "POST") {
   return Response.json({
     success: true,
     employee,
-    reply: response.response
+    reply: response.response ?? response.generated_text ?? response
   }, { headers });
 }
       return Response.json(
